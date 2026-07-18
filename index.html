@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selenara Hijab Chatbot</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+}
+
+#chatBtn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+border:none;
+border-radius:50%;
+background:#C8A97E;
+color:#fff;
+font-size:28px;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,.25);
+}
+
+#chatBox{
+display:none;
+position:fixed;
+right:20px;
+bottom:90px;
+width:330px;
+height:500px;
+background:#fff;
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 8px 25px rgba(0,0,0,.2);
+}
+
+.header{
+background:#C8A97E;
+color:#fff;
+padding:18px;
+font-size:18px;
+font-weight:bold;
+text-align:center;
+}
+
+.messages{
+height:340px;
+overflow:auto;
+padding:15px;
+background:#fafafa;
+}
+
+.bot{
+background:#f0f0f0;
+padding:10px;
+border-radius:12px;
+margin-bottom:10px;
+}
+
+.menu button{
+width:100%;
+margin:6px 0;
+padding:12px;
+border:none;
+background:#C8A97E;
+color:white;
+border-radius:10px;
+cursor:pointer;
+font-size:14px;
+}
+
+.menu button:hover{
+background:#b18d64;
+}
+
+.footer{
+padding:10px;
+text-align:center;
+font-size:12px;
+color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<button id="chatBtn">💬</button>
+
+<div id="chatBox">
+
+<div class="header">
+Selenara Hijab Assistant
+</div>
+
+<div class="messages" id="chat">
+
+<div class="bot">
+Halo kak 😊<br><br>
+Selamat datang di <b>Selenara Hijab</b> 🌸<br><br>
+Silakan pilih menu di bawah ya.
+</div>
+
+<div class="menu">
+
+<button onclick="jawab('marketplace')">
+🛍️ Pesan via Shopee / TikTok
+</button>
+
+<button onclick="jawab('harga')">
+💰 Pricelist
+</button>
+
+<button onclick="jawab('ongkir')">
+🚚 Cek Ongkir
+</button>
+
+<button onclick="jawab('alamat')">
+📍 Alamat Toko
+</button>
+
+<button onclick="jawab('cod')">
+🏠 Bisa COD?
+</button>
+
+<button onclick="jawab('wa')">
+📲 Chat WhatsApp
+</button>
+
+</div>
+
+</div>
+
+<div class="footer">
+Selenara Hijab ©
+</div>
+
+</div>
+
+<script>
+
+const chat=document.getElementById("chat");
+
+document.getElementById("chatBtn").onclick=function(){
+
+const box=document.getElementById("chatBox");
+
+box.style.display=
+box.style.display=="block"
+?"none":"block";
+
+}
+
+function jawab(menu){
+
+let html="";
+
+switch(menu){
+
+case "marketplace":
+
+html=`
+<div class="bot">
+
+Halo kak 😊<br><br>
+
+🛍️ Shopee<br>
+
+<a href="https://shopee.co.id/pipelbumii" target="_blank">
+Klik di sini
+</a>
+
+<br><br>
+
+🎵 TikTok Shop<br>
+
+<a href="https://vt.tiktok.com/ZSXu6WN5R/?page=Mall" target="_blank">
+Klik di sini
+</a>
+
+<br><br>
+
+📍 Tangcity Mall Tangerang
+
+<br><br>
+
+<a target="_blank"
+href="https://share.google/FSCVHnF3YVD8ezQA3">
+
+Google Maps
+
+</a>
+
+</div>
+`;
+
+break;
+
+case "harga":
+
+html=`
+<div class="bot">
+
+Halo kak 🌸<br><br>
+
+🤍 Motif Series<br>
+
+<b>Rp45.000</b>
+
+<br><br>
+
+🤍 Bergo Sporty<br>
+
+<b>Rp40.000</b>
+
+</div>
+`;
+
+break;
+
+case "ongkir":
+
+html=`
+<div class="bot">
+
+Halo kak 😊<br><br>
+
+Mohon kirim alamat lengkap minimal kecamatan dan kota ya.
+
+Nanti admin bantu cek estimasi ongkirnya 💕
+
+</div>
+`;
+
+break;
+
+case "alamat":
+
+html=`
+<div class="bot">
+
+Halo kak 😊<br><br>
+
+📍 Tangcity Mall Tangerang
+
+<br><br>
+
+<a target="_blank"
+href="https://share.google/FSCVHnF3YVD8ezQA3">
+
+Lihat Google Maps
+
+</a>
+
+</div>
+`;
+
+break;
+
+case "cod":
+
+html=`
+<div class="bot">
+
+Halo kak 😊<br><br>
+
+Bisa COD apabila lokasi rumah kakak masih terjangkau dari toko kami.
+
+Silakan kirim alamat lengkap ya 💕
+
+</div>
+`;
+
+break;
+
+case "wa":
+
+html=`
+<div class="bot">
+
+Halo kak 😊<br><br>
+
+<a target="_blank"
+href="https://s.id/WaChatSelenarahijab_">
+
+📲 Chat Admin WhatsApp
+
+</a>
+
+</div>
+`;
+
+break;
+
+}
+
+chat.innerHTML+=html;
+
+chat.scrollTop=chat.scrollHeight;
+
+}
+
+</script>
+
+</body>
+</html>
